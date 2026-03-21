@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps con GitHub y AWS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="page">
+
+    <div class="terminal-badge">actividad · DevOps · Learner Lab</div>
+
+    <div class="hero">
+      <p class="hero-label">Semestre 4 · Ingeniería de Software</p>
+      <h1>Despliegue con<br><span class="git">GitHub</span> y <span class="aws">AWS</span></h1>
+      <p>Implementa un pipeline de integración y entrega continua (CI/CD) usando GitHub Actions y Amazon Web Services Learner Lab.</p>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-aws" href="#">☁ Abrir AWS Learner Lab</a>
+      <a class="btn btn-git" href="#">⎇ Ver Repositorio</a>
+    </div>
+
+    <div class="divider">pipeline de despliegue</div>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <span class="icon">📝</span>
+        <span class="step-label">Paso 1</span>
+        <span class="step-name">Código</span>
+      </div>
+      <div class="pipe-step">
+        <span class="icon">⎇</span>
+        <span class="step-label">Paso 2</span>
+        <span class="step-name">Git Push</span>
+      </div>
+      <div class="pipe-step active">
+        <span class="icon">⚙️</span>
+        <span class="step-label">Paso 3</span>
+        <span class="step-name">CI/CD</span>
+      </div>
+      <div class="pipe-step">
+        <span class="icon">☁</span>
+        <span class="step-label">Paso 4</span>
+        <span class="step-name">AWS Deploy</span>
+      </div>
+      <div class="pipe-step">
+        <span class="icon">✅</span>
+        <span class="step-label">Paso 5</span>
+        <span class="step-name">Live</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">⎇</span>
+        <h3>GitHub Actions</h3>
+        <p>Automatiza builds, pruebas y despliegues directamente desde tu repositorio con workflows en YAML.</p>
+      </div>
+      <div class="card aws-card">
+        <span class="card-icon">☁</span>
+        <h3>AWS Learner Lab</h3>
+        <p>Entorno sandbox de Amazon Web Services para practicar servicios como EC2, S3, Elastic Beanstalk y más.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔄</span>
+        <h3>CI/CD</h3>
+        <p>Integración y entrega continua: cada commit dispara pruebas automáticas y despliegue a producción.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <span class="c-cmt"># .github/workflows/deploy.yml</span><br>
+      <span class="c-key">name</span>: <span class="c-str">Deploy to AWS</span><br>
+      <br>
+      <span class="c-key">on</span>:<br>
+      &nbsp;&nbsp;<span class="c-key">push</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">branches</span>: [<span class="c-str">"main"</span>]<br>
+      <br>
+      <span class="c-key">jobs</span>:<br>
+      &nbsp;&nbsp;<span class="c-key">deploy</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">runs-on</span>: <span class="c-str">ubuntu-latest</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">steps</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-key">uses</span>: <span class="c-str">actions/checkout@v4</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-key">name</span>: <span class="c-str">Configure AWS credentials</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">uses</span>: <span class="c-str">aws-actions/configure-aws-credentials@v4</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">with</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">aws-region</span>: <span class="c-aws">us-east-1</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-key">name</span>: <span class="c-str">Deploy application</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">run</span>: <span class="c-str">eb deploy production</span>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        deployment · success · main@HEAD
+      </div>
+      <div class="status-right">us-east-1 · aws-learner-lab</div>
+    </div>
+
+  </div>
+</body>
+</html>
