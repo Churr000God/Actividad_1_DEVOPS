@@ -96,6 +96,55 @@
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">run</span>: <span class="c-str">eb deploy production</span>
     </div>
 
+    <div class="divider" role="separator" aria-label="Checklist de la actividad">checklist de la actividad</div>
+
+    <section aria-labelledby="checklist-title">
+      <h2 id="checklist-title" class="c-muted" aria-hidden="true">Checklist</h2>
+      <ul class="checklist" role="list">
+        <li class="check-item" role="listitem">
+          <div class="check-left">
+            <span class="icon">✅</span>
+            Configurar repositorio y ramas de trabajo
+          </div>
+          <span class="badge badge-ok" aria-label="completo">Completo</span>
+        </li>
+        <li class="check-item" role="listitem">
+          <div class="check-left">
+            <span class="icon">✅</span>
+            Crear workflow de CI/CD en .github/workflows
+          </div>
+          <span class="badge badge-ok" aria-label="completo">Completo</span>
+        </li>
+        <li class="check-item" role="listitem">
+          <div class="check-left">
+            <span class="icon">⏳</span>
+            Añadir credenciales de AWS como secretos del repositorio
+          </div>
+          <span class="badge badge-pending" aria-label="pendiente">Pendiente</span>
+        </li>
+        <li class="check-item" role="listitem">
+          <div class="check-left">
+            <span class="icon">⏳</span>
+            Desplegar a AWS Learner Lab y verificar estado
+          </div>
+          <span class="badge badge-pending" aria-label="pendiente">Pendiente</span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="divider" role="separator" aria-label="Preguntas frecuentes">preguntas frecuentes</div>
+
+    <section class="faq" aria-label="Preguntas frecuentes">
+      <details>
+        <summary>¿Dónde configuro las credenciales de AWS?</summary>
+        <p>En el repositorio, ve a Settings → Secrets and variables → Actions y crea los secretos necesarios, como AWS_ACCESS_KEY_ID y AWS_SECRET_ACCESS_KEY.</p>
+      </details>
+      <details>
+        <summary>¿Qué rama dispara el despliegue?</summary>
+        <p>La configuración actual escucha la rama main. Al hacer push a main, se ejecuta el workflow de despliegue.</p>
+      </details>
+    </section>
+
     <footer class="status-bar" role="contentinfo" aria-live="polite">
       <div class="status-left" aria-label="Estado del despliegue">
         <span class="status-dot"></span>
@@ -108,3 +157,4 @@
   </main>
 </body>
 </html>
+
